@@ -16,6 +16,9 @@ public sealed class PiaForwardedPortMonitor: IDisposable {
     public Property<ushort?> forwardedPort => piaForwardedPort;
     private readonly StoredProperty<ushort?> piaForwardedPort = new();
 
+    public event AsyncEventHandler<EventArgs, PauseResult>? beforeReconnection;
+    public event EventHandler? reconnected;
+
     private readonly SemaphoreSlim stdoutReaderLock = new(1);
 
     private Process? piaMonitorProcess;
@@ -89,19 +92,30 @@ public sealed class PiaForwardedPortMonitor: IDisposable {
         }
     }
 
-    private static async Task reconnectPia() {
-        if (QbittorrentManager.findExecutableAbsoluteFilename() is not {} executableAbsoluteFilename) return;
+    private async Task reconnectPia() {
+        PauseResult pauseResult = await (beforeReconnection?.Invoke(this, EventArgs.Empty)).OrCompleteStruct(PauseResult.NOT_RUNNING);
 
-        const string           RULE_NAME    = "Block qBittorrent while reconnecting PIA";
-        const FirewallProfiles PROFILES     = FirewallProfiles.Domain | FirewallProfiles.Private | FirewallProfiles.Public;
-        IFirewallRule          inboundRule  = FirewallManager.Instance.CreateApplicationRule(PROFILES, RULE_NAME, FirewallAction.Block, executableAbsoluteFilename);
-        IFirewallRule          outboundRule = FirewallManager.Instance.CreateApplicationRule(PROFILES, RULE_NAME, FirewallAction.Block, executableAbsoluteFilename);
-        inboundRule.Direction  = FirewallDirection.Inbound;
-        outboundRule.Direction = FirewallDirection.Outbound;
-        FirewallManager.Instance.Rules.Add(inboundRule);
-        FirewallManager.Instance.Rules.Add(outboundRule);
+        IFirewallRule? inboundRule  = null;
+        IFirewallRule? outboundRule = null;
+        if (pauseResult == PauseResult.INCOMPATIBLE_VERSION) {
+            if (QbittorrentManager.findExecutableAbsoluteFilename() is not {} executableAbsoluteFilename) {
+                LOGGER.Warn("Could not find qBittorrent installation, unable to create firewall rules during PIA reconnection");
+                return;
+            }
 
-        await Task.Delay(TimeSpan.FromSeconds(10));
+            const string           RULE_NAME = "Block qBittorrent while reconnecting PIA";
+            const FirewallProfiles PROFILES  = FirewallProfiles.Domain | FirewallProfiles.Private | FirewallProfiles.Public;
+            inboundRule            = FirewallManager.Instance.CreateApplicationRule(PROFILES, RULE_NAME, FirewallAction.Block, executableAbsoluteFilename);
+            outboundRule           = FirewallManager.Instance.CreateApplicationRule(PROFILES, RULE_NAME, FirewallAction.Block, executableAbsoluteFilename);
+            inboundRule.Direction  = FirewallDirection.Inbound;
+            outboundRule.Direction = FirewallDirection.Outbound;
+            FirewallManager.Instance.Rules.Add(inboundRule);
+            FirewallManager.Instance.Rules.Add(outboundRule);
+        }
+
+        if (pauseResult is PauseResult.INCOMPATIBLE_VERSION or PauseResult.SUCCESSFULLY_PAUSED) {
+            await Task.Delay(TimeSpan.FromSeconds(10));
+        }
 
         if ((await Process.ExecFile(PIACTL_PATH, "connect")).ExitCode != 0) return;
 
@@ -115,8 +129,14 @@ public sealed class PiaForwardedPortMonitor: IDisposable {
             return;
         }
 
-        FirewallManager.Instance.Rules.Remove(inboundRule);
-        FirewallManager.Instance.Rules.Remove(outboundRule);
+        if (inboundRule != null) {
+            FirewallManager.Instance.Rules.Remove(inboundRule);
+        }
+        if (outboundRule != null) {
+            FirewallManager.Instance.Rules.Remove(outboundRule);
+        }
+
+        reconnected?.Invoke(this, EventArgs.Empty);
     }
 
     public void Dispose() {
@@ -126,6 +146,12 @@ public sealed class PiaForwardedPortMonitor: IDisposable {
         piaMonitorProcess?.Dispose();
         piaMonitorProcess = null;
         stdoutReaderLock.Dispose();
+    }
+
+    public enum PauseResult {
+
+        SUCCESSFULLY_PAUSED, ALREADY_PAUSED, NOT_RUNNING, INCOMPATIBLE_VERSION
+
     }
 
 }

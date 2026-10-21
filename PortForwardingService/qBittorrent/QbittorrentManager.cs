@@ -1,12 +1,13 @@
 #nullable enable
 
+using KoKo.Property;
 using Microsoft.Win32;
 using NLog;
-using PortForwardingService.PrivateInternetAccess;
 using PortForwardingService.qBittorrent.ListeningPortEditors;
 using qBittorrent.Client;
 using qBittorrent.Client.Data;
 using System.Diagnostics;
+using Unfucked.HTTP.Exceptions;
 
 namespace PortForwardingService.qBittorrent;
 
@@ -18,13 +19,13 @@ public sealed class QbittorrentManager: IDisposable {
     private readonly qBittorrentClient                    qBittorrentClient                    = new qBittorrentApiClient();
     private readonly ConfigurationFileListeningPortEditor configurationFileListeningPortEditor = new();
     private readonly WebApiListeningPortEditor            webApiListeningPortEditor;
-    private readonly PiaForwardedPortMonitor              piaForwardedPortMonitor;
+    private readonly ConnectableProperty<ushort?>         forwardedPort;
 
     private Timer? timer;
 
-    public QbittorrentManager(PiaForwardedPortMonitor piaForwardedPortMonitor) {
-        this.piaForwardedPortMonitor = piaForwardedPortMonitor;
-        webApiListeningPortEditor    = new WebApiListeningPortEditor(qBittorrentClient);
+    public QbittorrentManager(ConnectableProperty<ushort?> forwardedPort) {
+        this.forwardedPort        = forwardedPort;
+        webApiListeningPortEditor = new WebApiListeningPortEditor(qBittorrentClient);
     }
 
     private ListeningPortEditor activeListeningPortEditor => isQbittorrentRunning()
@@ -58,7 +59,7 @@ public sealed class QbittorrentManager: IDisposable {
                 try {
                     TransferInfo transferInfo = await qBittorrentClient.getTransferInfo();
 
-                    if (transferInfo.connectionStatus != TransferInfo.ConnectionStatus.CONNECTED && piaForwardedPortMonitor.forwardedPort.Value is {} correctListeningPort) {
+                    if (transferInfo.connectionStatus != TransferInfo.ConnectionStatus.CONNECTED && forwardedPort.Value is {} correctListeningPort) {
                         LOGGER.Info("qBittorrent connection state is {actual} instead of {expected}, which means it likely failed to listen on the given IP address and port.",
                             transferInfo.connectionStatus, TransferInfo.ConnectionStatus.CONNECTED);
                         ushort temporaryListeningPort = (ushort) (correctListeningPort < ushort.MaxValue ? correctListeningPort + 1 : correctListeningPort - 1);
@@ -78,6 +79,14 @@ public sealed class QbittorrentManager: IDisposable {
             }
         }, null, SOCKET_ERROR_CHECK_INTERVAL, SOCKET_ERROR_CHECK_INTERVAL);
     }
+
+    /// <exception cref="NotImplementedException"></exception>
+    /// <exception cref="HttpException"></exception>
+    public async Task<bool> isSessionPaused() => await qBittorrentClient.isSessionPaused();
+
+    /// <exception cref="NotImplementedException"></exception>
+    /// <exception cref="HttpException"></exception>
+    public Task setSessionPaused(bool pause) => qBittorrentClient.setSessionPaused(pause);
 
     public void Dispose() {
         timer?.Dispose();

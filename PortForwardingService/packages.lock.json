@@ -10,15 +10,15 @@
       },
       "KoKo": {
         "type": "Direct",
-        "requested": "[2.4.0-beta.1, )",
-        "resolved": "2.4.0-beta.1",
-        "contentHash": "C8qsH8JptAO3gYhX49DffXx25Qd1tBrE5sfMFsV23HdCeTYG1zxNb5XnERAw55i2fyT5wTPtSdTZeEMSjrv7kw=="
+        "requested": "[2.4.0, )",
+        "resolved": "2.4.0",
+        "contentHash": "W965LCFfI6MRnysYQ7We9V53/azWf3LVOWzJ2XW+idVockoPp7ERrCFFkJRCl1VNWUvFuv5yAMJOqZudyZ/yiw=="
       },
       "NLog": {
         "type": "Direct",
-        "requested": "[6.1.4, )",
-        "resolved": "6.1.4",
-        "contentHash": "ft6Lv17uoFuHTGWiY47FEXH7VA5HMHp973zodaOZAJyFg6mHL9RdXjqdNkRJXFo5plQJR+LPt5e6aAZU8KSDog=="
+        "requested": "[6.2.2, )",
+        "resolved": "6.2.2",
+        "contentHash": "Hoxigm/d7wY/+y4y2ILF2ERSojhxgLd8ASBZQbrnm52jB5NHkF4AWW5tZzMxJ/HTOp0bLwClGOokrA31iSXuMA=="
       },
       "Plugins": {
         "type": "Direct",
@@ -34,12 +34,12 @@
       },
       "qBittorrentApiClient": {
         "type": "Direct",
-        "requested": "[0.0.5, )",
-        "resolved": "0.0.5",
-        "contentHash": "VdcxW1PjLfG+/QjE581jHdS/1cQplpiJpyUS9hN2XRDScyX5KMMNeU0/voD/s8kVFCs3/LH03gQMoV+b0QjyIw==",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "EMMoIf3qIZAjVR7CMGFmSZINGYd/DkumGM7kD6pX8WCN2w+caGqUn8q2IngaXdyRdYnwG1dul0WrSt/77/URIQ==",
         "dependencies": {
-          "System.Text.Json": "10.0.6",
-          "Unfucked.HTTP": "0.0.1-beta.30"
+          "System.Text.Json": "10.0.13",
+          "Unfucked.HTTP": "0.0.1-beta.37"
         }
       },
       "System.Memory": {
@@ -64,9 +64,9 @@
       },
       "Unfucked": {
         "type": "Direct",
-        "requested": "[0.0.1-beta.49, )",
-        "resolved": "0.0.1-beta.49",
-        "contentHash": "NXwIXSzwBZEnljKtRFGHmSjQuhF0Y6Xe7o7wAcrAkgP7JhD0YTu2fw4hGoJfullt7DwNCz52Q4iil7k62aD1sw==",
+        "requested": "[0.0.1-beta.58, )",
+        "resolved": "0.0.1-beta.58",
+        "contentHash": "MeHEZo0J3FdcuSoZm+Pe9Kp8KZzQ6qgMyUI42T5ErBk2amfkeIQVbzckEqTNyeKTrOF7JJ4o3pJMzdMxGHkZCw==",
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "8.0.0",
           "System.Collections.Immutable": "8.0.0"
@@ -80,8 +80,8 @@
       },
       "Microsoft.Bcl.AsyncInterfaces": {
         "type": "Transitive",
-        "resolved": "10.0.6",
-        "contentHash": "Os4eB/5WwgiBoFpOmQjEpo8sbFzbWrONvfqK52E7pl4YQoIWFlyeWdOxxxPMHNYFCDD3biT5NzDzNZCo/6kDLw==",
+        "resolved": "10.0.13",
+        "contentHash": "PEC80XidOaP1vyHWiSIOHOfh6MpkFln/gkLXKaSmjrAdBSwcAaowvOaVBKvnb+HAb2UTGrZqROajIKMVFu2jdw==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
@@ -102,8 +102,8 @@
       },
       "System.IO.Pipelines": {
         "type": "Transitive",
-        "resolved": "10.0.6",
-        "contentHash": "98dV8iAMdOzlB7iZ8OOJ3Wj/LNMV+x2c0DCM4EyFEz/kEVmB1+49HwnocY703amF2BguoZZXk4t3lPSfbcHOgA==",
+        "resolved": "10.0.13",
+        "contentHash": "KyPO1f2rgg2GK211d0khYeqWtVsV8Veu/3dvl9V+vml9uLVc9AkxfQg7ay3fi0Nfznf6LNltPSe06VefT+hLVA==",
         "dependencies": {
           "System.Buffers": "4.6.1",
           "System.Memory": "4.6.3",
@@ -122,8 +122,8 @@
       },
       "System.Text.Encodings.Web": {
         "type": "Transitive",
-        "resolved": "10.0.6",
-        "contentHash": "o7zWD39jHesxpHyMSWAf+CjM+NaEIV49IJ8tasAsnaVkRcLP33+5aobgxeKLJRLQQfeciO7BbW5vXCUMzPoU6w==",
+        "resolved": "10.0.13",
+        "contentHash": "rNYrJlPi22TM3PhkWdgB0jPYw/umbURQWlu1kg1nbsu3wP6LHsCBdG7NOG3Jf/8/CaC7WjE7tSH+TiQepPbOVQ==",
         "dependencies": {
           "System.Buffers": "4.6.1",
           "System.Memory": "4.6.3",
@@ -132,15 +132,15 @@
       },
       "System.Text.Json": {
         "type": "Transitive",
-        "resolved": "10.0.6",
-        "contentHash": "eU/JSsGWpQPE+rkBJjFjsmtaPsu1kCLqFYeW3NS715+z/dP2/BsCl6R7BFGcjhg+rm5WHblllC3p7QS+sS3HtA==",
+        "resolved": "10.0.13",
+        "contentHash": "IjBLCOgNyv48I7G69EWDUalJ0mVHyZdiH1drbPrNsQRJssvjmGVn0Q/CoZSG1RGUCCCgpdiQbZI4i9Z6Q5jnWQ==",
         "dependencies": {
-          "Microsoft.Bcl.AsyncInterfaces": "10.0.6",
+          "Microsoft.Bcl.AsyncInterfaces": "10.0.13",
           "System.Buffers": "4.6.1",
-          "System.IO.Pipelines": "10.0.6",
+          "System.IO.Pipelines": "10.0.13",
           "System.Memory": "4.6.3",
           "System.Runtime.CompilerServices.Unsafe": "6.1.2",
-          "System.Text.Encodings.Web": "10.0.6",
+          "System.Text.Encodings.Web": "10.0.13",
           "System.Threading.Tasks.Extensions": "4.6.3",
           "System.ValueTuple": "4.6.2"
         }
@@ -152,11 +152,11 @@
       },
       "Unfucked.HTTP": {
         "type": "Transitive",
-        "resolved": "0.0.1-beta.30",
-        "contentHash": "fxy4YbkQuKMopnRaPdwMT3y2jDzz0okL/Ia+4yXbNKChDn2rLxS0Fe8rIIjDGBNLlfOW/zWcc9v0t7bxf3jHTw==",
+        "resolved": "0.0.1-beta.37",
+        "contentHash": "fa+5PRggYr4DEhVZCN8ye0PXZ24k4q6qOmYo3/zKPXCLv29OnA4YAh6/mIGeIfZJ9ENTaD4gcfmgb31ucABuQg==",
         "dependencies": {
           "System.Text.Json": "8.0.6",
-          "Unfucked": "0.0.1-beta.40"
+          "Unfucked": "0.0.1-beta.58"
         }
       }
     },

@@ -1,7 +1,7 @@
-![PortForwardingService](https://github.com/Aldaviva/PortForwardingManager/raw/master/PortForwardingService/pifmgr_30.ico) PortForwardingService
+﻿![PortForwardingService](https://github.com/Aldaviva/PortForwardingService/raw/master/PortForwardingService/pifmgr_30.ico) PortForwardingService
 ===
 
-[![Download count](https://img.shields.io/github/downloads/Aldaviva/PortForwardingManager/total?logo=github)](https://github.com/Aldaviva/PortForwardingManager/releases)
+[![Download count](https://img.shields.io/github/downloads/Aldaviva/PortForwardingService/total?logo=github)](https://github.com/Aldaviva/PortForwardingService/releases)
 
 Integrate the [qBittorrent](https://www.qbittorrent.org) BitTorrent client with the [Private Internet Access (PIA)](https://www.privateinternetaccess.com/) virtual private network service.
 
@@ -25,12 +25,12 @@ Integrate the [qBittorrent](https://www.qbittorrent.org) BitTorrent client with 
  
 ## Requirements
 - Windows
-- [.NET Framework 4.8 runtime](https://dotnet.microsoft.com/en-us/download/dotnet-framework) or later (installed by default in Windows 10 v1903, Server 2022, and later)
-- [qBittorrent](https://www.qbittorrent.org/download)
+- [.NET Framework 4.8 runtime](https://dotnet.microsoft.com/download/dotnet-framework) or later (installed by default in Windows 10 v1903, Server 2022, and later)
+- [qBittorrent](https://www.qbittorrent.org/download) ≥ 4
 - [Private Internet Access desktop client](https://www.privateinternetaccess.com/download/windows-vpn)
 
 ## Installation
-1. Download [`PortForwardingService.zip`](https://github.com/Aldaviva/PortForwardingManager/releases/latest/download/PortForwardingService.zip) from the [latest release](https://github.com/Aldaviva/PortForwardingManager/releases/latest).
+1. Download [`PortForwardingService.zip`](https://github.com/Aldaviva/PortForwardingService/releases/latest/download/PortForwardingService.zip) from the [latest release](https://github.com/Aldaviva/PortForwardingService/releases/latest).
 1. Extract the ZIP file to a directory such as `C:\Program Files\PortForwardingService\`.
     - If you are upgrading an existing installation, don't overwrite `NLog.config` if you have previously modified it, or else your changes will be lost.
 1. In an elevated PowerShell terminal, run
@@ -45,7 +45,7 @@ Integrate the [qBittorrent](https://www.qbittorrent.org) BitTorrent client with 
 1. Start the service.
 
 ## Configuration
-1. [Enable VPN port forwarding.](https://www.privateinternetaccess.com/blog/the-beginners-guide-to-vpn-port-forwarding/#htsp)
+1. [Enable VPN port forwarding.](https://www.privateinternetaccess.com/blog/the-beginners-guide-to-vpn-port-forwarding/#ForwardingWithPIAVPN)
     1. In the Private Internet Access desktop client, enable Settings › Network › Request Port Forwarding.
     1. Connect to a VPN server that allows port forwarding (does not have an ⇍ icon in the server list).
     1. Ensure PIA shows a forwarded port number under VPN IP, such as `↩ 12345`. If it doesn't, try reconnecting or choosing a different server.
@@ -67,4 +67,4 @@ By default, log messages are written to the text file `%LOCALAPPDATA%\PortForwar
 You can customize the [log format](https://nlog-project.org/config/?tab=layout-renderers), [filename](https://github.com/NLog/NLog/wiki/File-target), [level](https://github.com/NLog/NLog/wiki/Configuration-file#log-levels), and [other options](https://github.com/NLog/NLog/wiki/Configuration-file) by editing `NLog.config` in the installation directory.
 
 ## Extensibility
-If you want this program to execute custom logic when the PIA forwarded port changes, such as sending you a notification, you can [write a plugin](https://github.com/Aldaviva/PortForwardingManager/wiki/Plugin-Authoring). These plugins take the form of .NET DLLs in the `plugins` subdirectory of the PortForwardingService installation directory.
+If you want this program to execute custom logic when the PIA forwarded port changes, such as sending you a notification, you can [write a plugin](https://github.com/Aldaviva/PortForwardingService/wiki/Plugin-Authoring). These plugins take the form of .NET DLLs in the `plugins` subdirectory of the PortForwardingService installation directory.
