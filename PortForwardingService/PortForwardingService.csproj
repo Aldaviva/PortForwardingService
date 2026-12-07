@@ -108,7 +108,7 @@
       <Version>4.6.3</Version>
     </PackageReference>
     <PackageReference Include="Unfucked">
-      <Version>0.0.1-beta.58</Version>
+      <Version>0.0.1-beta.68</Version>
     </PackageReference>
     <PackageReference Include="WindowsFirewallHelper">
       <Version>2.2.0.86</Version>

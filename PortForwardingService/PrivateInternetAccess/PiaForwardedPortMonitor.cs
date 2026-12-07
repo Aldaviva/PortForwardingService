@@ -36,12 +36,7 @@ public sealed class PiaForwardedPortMonitor: IDisposable {
                 CreateNoWindow         = true
             };
 
-            piaMonitorProcess = Process.Start(startInfo);
-
-            if (piaMonitorProcess == null) {
-                throw new PrivateInternetAccessException.UnknownForwardedPort();
-            }
-
+            piaMonitorProcess                     =  Process.Start(startInfo) ?? throw new PrivateInternetAccessException.UnknownForwardedPort();
             piaMonitorProcess.EnableRaisingEvents =  true;
             piaMonitorProcess.OutputDataReceived  += onPiaMonitorOutput;
 

@@ -1,13 +1,11 @@
 #nullable enable
 
-using KoKo.Property;
 using NLog;
 using Plugins;
 using PortForwardingService.Plugins;
 using PortForwardingService.PrivateInternetAccess;
 using PortForwardingService.qBittorrent;
 using System.ServiceProcess;
-using Unfucked.HTTP.Exceptions;
 
 namespace PortForwardingService;
 
@@ -18,17 +16,17 @@ public sealed partial class Service: ServiceBase {
     private readonly PiaForwardedPortMonitor                      piaForwardedPortMonitor = new();
     private readonly QbittorrentManager                           qBittorrentManager;
     private readonly IPluginManager<IPortForwardingServicePlugin> pluginManager = new PluginManager<IPortForwardingServicePlugin>("plugins", true);
-    private readonly ConnectableProperty<ushort?>                 forwardedPort = new();
 
     public Service() {
-        qBittorrentManager = new QbittorrentManager(forwardedPort);
+        qBittorrentManager = new QbittorrentManager();
+        qBittorrentManager.piaForwardedPort.Connect(piaForwardedPortMonitor.forwardedPort);
         InitializeComponent();
     }
 
     protected override void OnStart(string[] args) {
         pluginManager.LoadAll();
 
-        forwardedPort.PropertyChanged += async (_, eventArgs) => {
+        piaForwardedPortMonitor.forwardedPort.PropertyChanged += async (_, eventArgs) => {
             try {
                 LOGGER.Info("PIA forwarded port changed to {newPort}", eventArgs.NewValue?.ToString() ?? "null");
 
@@ -55,7 +53,7 @@ public sealed partial class Service: ServiceBase {
         qBittorrentManager.listenForSocketErrors();
         LOGGER.Info("Listening for socket errors from qBittorrent...");
 
-        bool qBittorrentSessionWasPausedBeforeReconnecting = false;
+        /*bool qBittorrentSessionWasPausedBeforeReconnecting = false;
         piaForwardedPortMonitor.beforeReconnection += async (_, _) => {
             try {
                 if (!(qBittorrentSessionWasPausedBeforeReconnecting = await qBittorrentManager.isSessionPaused())) {
@@ -75,7 +73,7 @@ public sealed partial class Service: ServiceBase {
             if (!qBittorrentSessionWasPausedBeforeReconnecting) {
                 await qBittorrentManager.setSessionPaused(false);
             }
-        };
+        };*/
     }
 
     protected override void OnStop() {

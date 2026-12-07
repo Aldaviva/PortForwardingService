@@ -64,11 +64,11 @@
       },
       "Unfucked": {
         "type": "Direct",
-        "requested": "[0.0.1-beta.58, )",
-        "resolved": "0.0.1-beta.58",
-        "contentHash": "MeHEZo0J3FdcuSoZm+Pe9Kp8KZzQ6qgMyUI42T5ErBk2amfkeIQVbzckEqTNyeKTrOF7JJ4o3pJMzdMxGHkZCw==",
+        "requested": "[0.0.1-beta.68, )",
+        "resolved": "0.0.1-beta.68",
+        "contentHash": "pAHcIixF2mxAoeW8O0lWbG26eWsT2itdRpI37JXBDSnP6ixGiySdCYXG7KFpGgQA+rveh6UOL8wM/O+rW4bRkw==",
         "dependencies": {
-          "Microsoft.Bcl.AsyncInterfaces": "8.0.0",
+          "Microsoft.Bcl.AsyncInterfaces": "11.0.0",
           "System.Collections.Immutable": "8.0.0"
         }
       },
@@ -80,8 +80,8 @@
       },
       "Microsoft.Bcl.AsyncInterfaces": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "PEC80XidOaP1vyHWiSIOHOfh6MpkFln/gkLXKaSmjrAdBSwcAaowvOaVBKvnb+HAb2UTGrZqROajIKMVFu2jdw==",
+        "resolved": "11.0.0",
+        "contentHash": "Uw3pD0oeX6kNS+pa8U9VaqUh3tcdQeY/cUILF89zDLeYgvfat0pzIi9kjK1nkA9u+3R7ZtAY9GsU1cgqVS+u4A==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
