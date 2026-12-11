@@ -119,7 +119,7 @@ public sealed class PiaForwardedPortMonitor: IDisposable {
         ProcessResult getPortForwardProcess = await Process.ExecFile(PIACTL_PATH, "get portforward");
         if (getPortForwardProcess.ExitCode != 0) return;
         try {
-            parseForwardedPort(getPortForwardProcess.StdOut);
+            piaForwardedPort.Value = parseForwardedPort(getPortForwardProcess.StdOut);
         } catch (PrivateInternetAccessException) {
             return;
         }

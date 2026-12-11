@@ -36,7 +36,7 @@ public sealed class QbittorrentManager: IDisposable {
     public async Task setQbittorrentListeningPort(ushort listeningPort) => await activeListeningPortEditor.setListeningPort(listeningPort);
 
     public static string? findExecutableAbsoluteFilename() {
-        if (Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent", "DisplayIcon", null) is not string displayIcon) return null;
+        if (Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\qBittorrent", "DisplayIcon", null) is not string displayIcon) return null;
         string filename = Path.GetFullPath(displayIcon.TrimEnd("1234567890".AsEnumerable()).TrimEnd('-').TrimEnd(',').Trim('"'));
         return File.Exists(filename) ? filename : null;
     }
@@ -65,7 +65,7 @@ public sealed class QbittorrentManager: IDisposable {
                         LOGGER.Info("Setting qBittorrent listening port to {temp} and then to {real} in order to try to fix the socket listening error.", temporaryListeningPort, correctListeningPort);
 
                         await webApiListeningPortEditor.setListeningPort(temporaryListeningPort);
-                        await Task.Delay(TimeSpan.FromSeconds(3));
+                        await Task.Delay(TimeSpan.FromSeconds(1));
                         await webApiListeningPortEditor.setListeningPort(correctListeningPort);
                     } else {
                         LOGGER.Debug("qBittorrent connection status is {status}, which does not indicate a socket error, ignoring.", transferInfo.connectionStatus);
@@ -78,14 +78,6 @@ public sealed class QbittorrentManager: IDisposable {
             }
         }, null, TimeSpan.FromSeconds(2), SOCKET_ERROR_CHECK_INTERVAL);
     }
-    //
-    // /// <exception cref="NotImplementedException"></exception>
-    // /// <exception cref="HttpException"></exception>
-    // public async Task<bool> isSessionPaused() => await qBittorrentClient.isSessionPaused();
-    //
-    // /// <exception cref="NotImplementedException"></exception>
-    // /// <exception cref="HttpException"></exception>
-    // public Task setSessionPaused(bool pause) => qBittorrentClient.setSessionPaused(pause);
 
     public void Dispose() {
         timer?.Dispose();

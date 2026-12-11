@@ -52,28 +52,6 @@ public sealed partial class Service: ServiceBase {
 
         qBittorrentManager.listenForSocketErrors();
         LOGGER.Info("Listening for socket errors from qBittorrent...");
-
-        /*bool qBittorrentSessionWasPausedBeforeReconnecting = false;
-        piaForwardedPortMonitor.beforeReconnection += async (_, _) => {
-            try {
-                if (!(qBittorrentSessionWasPausedBeforeReconnecting = await qBittorrentManager.isSessionPaused())) {
-                    await qBittorrentManager.setSessionPaused(true);
-                    return PiaForwardedPortMonitor.PauseResult.SUCCESSFULLY_PAUSED;
-                } else {
-                    return PiaForwardedPortMonitor.PauseResult.ALREADY_PAUSED;
-                }
-            } catch (MissingMemberException) {
-                return PiaForwardedPortMonitor.PauseResult.INCOMPATIBLE_VERSION;
-            } catch (HttpException) {
-                return PiaForwardedPortMonitor.PauseResult.INCOMPATIBLE_VERSION;
-            }
-        };
-
-        piaForwardedPortMonitor.reconnected += async (_, _) => {
-            if (!qBittorrentSessionWasPausedBeforeReconnecting) {
-                await qBittorrentManager.setSessionPaused(false);
-            }
-        };*/
     }
 
     protected override void OnStop() {
