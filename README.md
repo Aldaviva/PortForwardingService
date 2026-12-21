@@ -35,11 +35,11 @@ Integrate the [qBittorrent](https://www.qbittorrent.org) BitTorrent client with 
     - If you are upgrading an existing installation, don't overwrite `NLog.config` if you have previously modified it, or else your changes will be lost.
 1. In an elevated PowerShell terminal, run
     ```ps1
-    New-Service -Name "PortForwardingService" -BinaryPathName "C:\Program Files\PortForwardingService\PortFowardingService.exe" -DisplayName "Port Forwarding Service" -Description "Automatically update the qBittorrent listening port to be the Private Internet Access forwarded port whenever it changes."
+    New-Service -Name "PortForwardingService" -BinaryPathName "C:\Program Files\PortForwardingService\PortForwardingService.exe" -DisplayName "Port Forwarding Service" -Description "Automatically update the qBittorrent listening port to be the Private Internet Access forwarded port whenever it changes."
     ```
     replacing the installation directory if you chose a different one in step 2.
 1. Run `services.msc`.
-1. Select `Port Fowarding Service`.
+1. Select `Port Forwarding Service`.
 1. Go to Properties › Log On, choose `This account`, and type in your Windows username and password.
     - This allows the service to edit the `qBittorrent.ini` configuration file in your user profile directory, which is used to set the listening port when qBittorrent is not running.
 1. Start the service.
